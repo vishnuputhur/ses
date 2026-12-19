@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#091E3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Shipyard Employees Sangh (BMS) | Info Portal</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       Shipyard Employees Sangh (BMS) - Mobile Compact Info Portal
+       Zoom & Font-Scale Protected Layout (Strict px sizing)
+       ========================================================= */
+
+    :root {
+      --navy-dark: #091E3A;
+      --navy-main: #0F2F5C;
+      --navy-soft: #1B4985;
+      --saffron: #EA580C;
+      --saffron-light: #FFF7ED;
+      --bg-page: #F2F5FA;
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --card-solid: rgba(255, 255, 255, 0.94);
+      --border-light: #DCE3EE;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', 'Noto Sans Devanagari', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      /* Lock against Android/iOS system font-size blowout */
+      -webkit-text-size-adjust: 100% !important;
+      -moz-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+      touch-action: manipulation;
+      overscroll-behavior: none;
+    }
+
+    /* ---------- WATERMARK LAYERS ---------- */
+
+    /* 1. Centered Logo Watermark (12% opacity) */
+    .wm-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .wm-logo {
+      width: 230px;
+      max-width: 62vw;
+      height: auto;
+      opacity: 0.12;
+      filter: saturate(0.85);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* 2. Subtle Screenshot Watermark (SES (BMS)) */
+    .wm-screen-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .wm-tile-grid {
+      position: absolute;
+      inset: -40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 135px;
+      align-items: center;
+      justify-items: center;
+      transform: rotate(-24deg);
+    }
+
+    .wm-tile-item {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #0F2F5C;
+      opacity: 0.045;
+      white-space: nowrap;
+    }
+
+    .wm-corner-mark {
+      position: fixed;
+      right: 10px;
+      bottom: 36px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #0F2F5C;
+      opacity: 0.16;
+    }
+
+    /* ---------- APP SHELL (LOCKED HEADER & FOOTER) ---------- */
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 600px;
+      height: 100%;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      box-shadow: 0 0 30px rgba(9, 30, 58, 0.08);
+    }
+
+    /* ---------- LOCKED HEADER ---------- */
+
+    .app-header {
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 65%, var(--navy-soft) 100%);
+      color: #FFFFFF;
+      padding: 10px 12px 9px 12px;
+      border-bottom: 2.5px solid var(--saffron);
+      box-shadow: 0 3px 10px rgba(9, 30, 58, 0.18);
+      z-index: 30;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .logo-box {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback-text {
+      display: none;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--saffron);
+      letter-spacing: 0.3px;
+    }
+
+    .logo-box.logo-fallback .logo-fallback-text {
+      display: block;
+    }
+
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.15px;
+      line-height: 1.2;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #CBD5E1;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .sos-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(234, 88, 12, 0.92);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .sos-btn:active {
+      transform: scale(0.95);
+      background: #C2410C;
+    }
+
+    /* 4-Language Switcher */
+    .lang-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.10);
+      padding: 3px;
+      border-radius: 9px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 2px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--navy-dark);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Search Box */
+    .search-wrap {
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .search-wrap.hidden {
+      display: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748B;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 0 32px 0 33px;
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .search-input::placeholder {
+      color: #94A3B8;
+      font-size: 12.5px;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: #E2E8F0;
+      color: #334155;
+      border-radius: 50%;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    /* ---------- SCROLLABLE CONTENT AREA ---------- */
+
+    .app-main {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 12px 18px 12px;
+      position: relative;
+    }
+
+    /* Category Pills Strip */
+    .cat-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 8px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .cat-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-light);
+      background: var(--card-solid);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip.active {
+      background: var(--navy-main);
+      color: #FFFFFF;
+      border-color: var(--navy-main);
+      box-shadow: 0 2px 8px rgba(15, 47, 92, 0.25);
+    }
+
+    /* Meta Info Bar */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2px 2px 8px 2px;
+    }
+
+    .count-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy-main);
+      background: rgba(15, 47, 92, 0.08);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .hint-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Topic Heading Cards */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-bg);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1px solid var(--border-light);
+      border-left: 3.5px solid var(--accent, var(--navy-main));
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-card:active {
+      transform: scale(0.985);
+      background: #FFFFFF;
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .topic-num {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      border-radius: 7px;
+      background: rgba(15, 47, 92, 0.08);
+      color: var(--accent, var(--navy-main));
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .topic-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .topic-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .topic-cat {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .topic-arrow {
+      flex: 0 0 auto;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px dashed var(--border-light);
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    /* ---------- DETAIL READER VIEW ---------- */
+
+    .detail-view {
+      animation: fadeSlideIn 0.18s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--navy-main);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px 6px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .back-btn:active {
+      background: var(--navy-dark);
+      transform: scale(0.97);
+    }
+
+    .detail-cat-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--saffron);
+      background: var(--saffron-light);
+      border: 1px solid #FED7AA;
+      padding: 4px 10px;
+      border-radius: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 62%;
+    }
+
+    .detail-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1px solid var(--border-light);
+      border-top: 3.5px solid var(--saffron);
+      border-radius: 12px;
+      padding: 15px 14px 12px 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .detail-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.38;
+      padding-bottom: 10px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .detail-body {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: #1E293B;
+      word-break: break-word;
+    }
+
+    .detail-para {
+      margin-bottom: 8px;
+    }
+
+    .detail-subhead {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy-main);
+      background: #EFF6FF;
+      border-left: 3px solid var(--navy-main);
+      padding: 5px 9px;
+      border-radius: 5px;
+      margin: 12px 0 7px 0;
+    }
+
+    .detail-subhead:first-child {
+      margin-top: 0;
+    }
+
+    .detail-bullet {
+      position: relative;
+      padding-left: 15px;
+      margin-bottom: 7px;
+    }
+
+    .detail-bullet::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--saffron);
+    }
+
+    .detail-subbullet {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .detail-subbullet::before {
+      content: "–";
+      position: absolute;
+      left: 14px;
+      top: 0;
+      color: var(--navy-soft);
+      font-weight: 700;
+    }
+
+    .lead-key {
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+
+    .inline-link {
+      color: #0369A1;
+      font-weight: 700;
+      text-decoration: none;
+      background: #E0F2FE;
+      padding: 1px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      display: inline-block;
+      margin: 1px 0;
+    }
+
+    .detail-wm-foot {
+      text-align: right;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #0F2F5C;
+      opacity: 0.18;
+      margin-top: 10px;
+    }
+
+    .detail-pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pager-btn {
+      border: 1px solid var(--border-light);
+      background: var(--card-solid);
+      color: var(--navy-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .pager-btn:not(:disabled):active {
+      background: #E2E8F0;
+    }
+
+    /* ---------- LOCKED MINIMAL FOOTER ---------- */
+
+    .app-footer {
+      flex: 0 0 auto;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      letter-spacing: 0.3px;
+      z-index: 30;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-footer .sep {
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+
+    .app-footer .vt-brand {
+      color: var(--navy-main);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Logo Watermark Layer (12% opacity) -->
+  <div class="wm-bg-layer" aria-hidden="true">
+    <img src="logo.png" alt="" class="wm-logo" onerror="this.style.display='none'" />
+  </div>
+
+  <!-- Screenshot Watermark Overlay (Subtle SES (BMS) over viewport) -->
+  <div class="wm-screen-layer" aria-hidden="true">
+    <div class="wm-tile-grid" id="wmGrid"></div>
+    <div class="wm-corner-mark">SES (BMS)</div>
+  </div>
+
+  <!-- App Shell: Locked Header + Scrollable Content + Locked Footer -->
+  <div class="app-shell">
+
+    <!-- LOCKED TOP HEADER -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <div class="logo-box" id="logoBox">
+            <img src="logo.png" alt="SES (BMS) Logo" class="header-logo" onerror="this.parentElement.classList.add('logo-fallback'); this.style.display='none';" />
+            <span class="logo-fallback-text">SES</span>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">Shipyard Employees Sangh (BMS)</h1>
+            <p class="brand-sub" id="brandSub">Cochin Shipyard Limited • Info Guide</p>
+          </div>
+        </div>
+        <button type="button" class="sos-btn" id="sosBtn" title="Emergency Contacts" aria-label="Emergency Contacts">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>SOS</span>
+        </button>
+      </div>
+
+      <!-- 4-Language Switcher Bar -->
+      <div class="lang-bar" role="tablist" aria-label="Select Language">
+        <button type="button" class="lang-btn active" data-lang="ml" role="tab">മലയാളം</button>
+        <button type="button" class="lang-btn" data-lang="en" role="tab">English</button>
+        <button type="button" class="lang-btn" data-lang="hi" role="tab">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="ta" role="tab">தமிழ்</button>
+      </div>
+
+      <!-- Compact Search Bar (Hidden while reading detail) -->
+      <div class="search-wrap" id="searchWrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="വിഷയങ്ങൾ തിരയുക..." autocomplete="off" />
+        <button type="button" id="clearSearch" class="clear-btn" aria-label="Clear search">&times;</button>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE MAIN CONTENT AREA -->
+    <main class="app-main" id="appMain">
+
+      <!-- HOME VIEW: Category Filter + Topic Headings -->
+      <section id="homeView" class="home-view">
+        <div class="cat-strip" id="catStrip" aria-label="Categories"></div>
+
+        <div class="meta-bar">
+          <span class="count-badge" id="resultCount">0 Topics</span>
+          <span class="hint-text" id="tapHint">വായിക്കാൻ തൊടുക</span>
+        </div>
+
+        <div class="topic-list" id="topicList"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">🔍</div>
+          <p id="emptyText">വിവരങ്ങൾ ഒന്നും കണ്ടെത്തിയില്ല.</p>
+        </div>
+      </section>
+
+      <!-- DETAIL READER VIEW (Opens when a heading is selected) -->
+      <section id="detailView" class="detail-view" hidden>
+        <div class="detail-nav">
+          <button type="button" class="back-btn" id="backBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            <span id="backLabel">തിരികെ</span>
+          </button>
+          <span class="detail-cat-pill" id="detailCat"></span>
+        </div>
+
+        <article class="detail-card">
+          <h2 class="detail-title" id="detailTitle"></h2>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-wm-foot">SES (BMS)</div>
+        </article>
+
+        <div class="detail-pager">
+          <button type="button" class="pager-btn" id="prevTopicBtn">‹ Previous</button>
+          <button type="button" class="pager-btn" id="nextTopicBtn">Next ›</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- LOCKED MINIMAL FOOTER -->
+    <footer class="app-footer">
+      <span>SES (BMS)</span>
+      <span class="sep">|</span>
+      <span class="vt-brand">VT SOFT</span>
+      <span class="sep">|</span>
+      <span>2027</span>
+    </footer>
+
+  </div>
+
+  <!-- External Multilingual Data File -->
+  <script src="data.js"></script>
+
+  <!-- Inline Portal Script -->
+  <script>
+    (function () {
+      "use strict";
+
+      const UI_TEXT = {
+        ml: {
+          sub: "Cochin Shipyard Limited • ജീവനക്കാരുടെ കൈപ്പുസ്തകം",
+          search: "വിഷയങ്ങൾ തിരയുക (ഉദാ: LTC, EPF, ലീവ്, ഹോസ്പിറ്റൽ)...",
+          all: "എല്ലാം",
+          topics: "വിഷയങ്ങൾ",
+          hint: "വായിക്കാൻ തൊടുക",
+          back: "തിരികെ",
+          prev: "‹ മുൻപത്തേത്",
+          next: "അടുത്തത് ›",
+          empty: "നിങ്ങൾ തിരഞ്ഞ വിവരങ്ങൾ കണ്ടെത്തിയില്ല."
+        },
+        en: {
+          sub: "Cochin Shipyard Limited • Employee Info Portal",
+          search: "Search topics (e.g. LTC, EPF, Leave, Hospital)...",
+          all: "All",
+          topics: "Topics",
+          hint: "Tap to read",
+          back: "Back",
+          prev: "‹ Previous",
+          next: "Next ›",
+          empty: "No matching topics found."
+        },
+        hi: {
+          sub: "Cochin Shipyard Limited • कर्मचारी सूचना पोर्टल",
+          search: "विषय खोजें (जैसे: LTC, EPF, अवकाश, अस्पताल)...",
+          all: "सभी",
+          topics: "विषय",
+          hint: "पढ़ने के लिए टैप करें",
+          back: "वापस",
+          prev: "‹ पिछला",
+          next: "अगला ›",
+          empty: "कोई संबंधित जानकारी नहीं मिली।"
+        },
+        ta: {
+          sub: "Cochin Shipyard Limited • ஊழியர் தகவல் வழிகாட்டி",
+          search: "தலைப்புகளைத் தேடுங்கள் (எ.கா: LTC, EPF, விடுப்பு)...",
+          all: "அனைத்தும்",
+          topics: "தலைப்புகள்",
+          hint: "படிக்கத் தொடவும்",
+          back: "பின்செல்",
+          prev: "‹ முந்தையது",
+          next: "அடுத்தது ›",
+          empty: "தொடர்புடைய தகவல்கள் எதுவும் கிடைக்கவில்லை."
+        }
+      };
+
+      const CAT_COLORS = {
+        salary: "#0F4C81",
+        promotion: "#7C3AED",
+        medical: "#DC2626",
+        leave: "#059669",
+        benefits: "#D97706",
+        retirement: "#0284C7",
+        welfare: "#DB2777",
+        workplace: "#334155"
+      };
+
+      let currentLang = localStorage.getItem("ses_bms_lang") || "ml";
+      if (!UI_TEXT[currentLang]) currentLang = "ml";
+
+      let currentCategory = "all";
+      let searchQuery = "";
+      let filteredItems = [];
+      let activeTopicId = null;
+
+      // DOM Elements
+      const appMain = document.getElementById("appMain");
+      const brandSub = document.getElementById("brandSub");
+      const searchWrap = document.getElementById("searchWrap");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearch = document.getElementById("clearSearch");
+      const catStrip = document.getElementById("catStrip");
+      const resultCount = document.getElementById("resultCount");
+      const tapHint = document.getElementById("tapHint");
+      const topicList = document.getElementById("topicList");
+      const emptyState = document.getElementById("emptyState");
+      const emptyText = document.getElementById("emptyText");
+      const homeView = document.getElementById("homeView");
+      const detailView = document.getElementById("detailView");
+      const backBtn = document.getElementById("backBtn");
+      const backLabel = document.getElementById("backLabel");
+      const detailCat = document.getElementById("detailCat");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailBody = document.getElementById("detailBody");
+      const prevTopicBtn = document.getElementById("prevTopicBtn");
+      const nextTopicBtn = document.getElementById("nextTopicBtn");
+      const sosBtn = document.getElementById("sosBtn");
+      const wmGrid = document.getElementById("wmGrid");
+      const langButtons = document.querySelectorAll(".lang-btn");
+
+      // Build subtle diagonal screenshot watermark grid
+      function buildWatermarkGrid() {
+        if (!wmGrid) return;
+        let html = "";
+        for (let i = 0; i < 24; i++) {
+          html += '<span class="wm-tile-item">SES (BMS)</span>';
+        }
+        wmGrid.innerHTML = html;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      // Auto-link phone numbers and emails inside reader view
+      function linkifyContacts(htmlText) {
+        htmlText = htmlText.replace(
+          /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g,
+          '<a class="inline-link" href="mailto:$1">$1</a>'
+        );
+        htmlText = htmlText.replace(
+          /(0484[-\s]?\d{7}|\b[6-9]\d{9}\b)/g,
+          function (match) {
+            const clean = match.replace(/[\s-]/g, "");
+            return '<a class="inline-link" href="tel:' + clean + '">📞 ' + match + "</a>";
+          }
+        );
+        return htmlText;
+      }
+
+      // Highlight text before first colon in bullet lines
+      function formatLeadKey(safeLine) {
+        const idx = safeLine.indexOf(":");
+        if (idx > 0 && idx <= 55 && !safeLine.slice(0, idx).includes("http")) {
+          const key = safeLine.slice(0, idx + 1);
+          const rest = safeLine.slice(idx + 1);
+          return '<span class="lead-key">' + key + "</span>" + linkifyContacts(rest);
+        }
+        return linkifyContacts(safeLine);
+      }
+
+      function formatContent(rawText) {
+        const lines = String(rawText || "").split("\n");
+        let html = "";
+
+        lines.forEach(function (line) {
+          const trimmed = line.trim();
+          if (!trimmed) return;
+
+          if (trimmed.startsWith("【") && trimmed.endsWith("】")) {
+            const heading = escapeHtml(trimmed.slice(1, -1));
+            html += '<div class="detail-subhead">' + heading + "</div>";
+          } else if (trimmed.startsWith("•")) {
+            const body = escapeHtml(trimmed.replace(/^•\s*/, ""));
+            html += '<div class="detail-bullet">' + formatLeadKey(body) + "</div>";
+          } else if (line.startsWith("  -") || trimmed.startsWith("- ")) {
+            const body = escapeHtml(trimmed.replace(/^-\s*/, ""));
+            html += '<div class="detail-subbullet">' + formatLeadKey(body) + "</div>";
+          } else {
+            const body = escapeHtml(trimmed);
+            html += '<p class="detail-para">' + linkifyContacts(body) + "</p>";
+          }
+        });
+
+        return html;
+      }
+
+      function updateStaticLabels() {
+        const t = UI_TEXT[currentLang];
+        document.documentElement.lang = currentLang;
+        brandSub.textContent = t.sub;
+        searchInput.placeholder = t.search;
+        tapHint.textContent = t.hint;
+        backLabel.textContent = t.back;
+        prevTopicBtn.textContent = t.prev;
+        nextTopicBtn.textContent = t.next;
+        emptyText.textContent = t.empty;
+
+        langButtons.forEach(function (btn) {
+          const isActive = btn.dataset.lang === currentLang;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+      }
+
+      function renderCategories() {
+        const t = UI_TEXT[currentLang];
+        let html =
+          '<button type="button" class="cat-chip' +
+          (currentCategory === "all" ? " active" : "") +
+          '" data-cat="all">' +
+          escapeHtml(t.all) +
+          "</button>";
+
+        if (typeof manualCategories !== "undefined") {
+          Object.keys(manualCategories).forEach(function (key) {
+            const label = manualCategories[key][currentLang] || manualCategories[key].en;
+            const activeClass = currentCategory === key ? " active" : "";
+            html +=
+              '<button type="button" class="cat-chip' +
+              activeClass +
+              '" data-cat="' +
+              key +
+              '">' +
+              escapeHtml(label) +
+              "</button>";
+          });
+        }
+
+        catStrip.innerHTML = html;
+
+        catStrip.querySelectorAll(".cat-chip").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            currentCategory = chip.dataset.cat;
+            renderCategories();
+            renderTopics();
+          });
+        });
+      }
+
+      function computeFilteredItems() {
+        if (typeof manualData === "undefined") return [];
+        const q = searchQuery.trim().toLowerCase();
+
+        return manualData.filter(function (item) {
+          if (currentCategory !== "all" && item.category !== currentCategory) {
+            return false;
+          }
+          if (!q) return true;
+
+          const activeObj = item[currentLang] || item.en;
+          const enObj = item.en || {};
+          const haystack = (
+            (activeObj.title || "") +
+            " " +
+            (activeObj.content || "") +
+            " " +
+            (enObj.title || "") +
+            " " +
+            (enObj.content || "")
+          ).toLowerCase();
+
+          return haystack.includes(q);
+        });
+      }
+
+      function renderTopics() {
+        const t = UI_TEXT[currentLang];
+        filteredItems = computeFilteredItems();
+        resultCount.textContent = filteredItems.length + " " + t.topics;
+
+        if (filteredItems.length === 0) {
+          topicList.innerHTML = "";
+          emptyState.hidden = false;
+          return;
+        }
+
+        emptyState.hidden = true;
+        let html = "";
+
+        filteredItems.forEach(function (item, idx) {
+          const langData = item[currentLang] || item.en;
+          const catObj = manualCategories[item.category];
+          const catLabel = catObj ? (catObj[currentLang] || catObj.en) : item.category;
+          const accent = CAT_COLORS[item.category] || "#0F2F5C";
+
+          html +=
+            '<button type="button" class="topic-card" data-id="' +
+            item.id +
+            '" style="--accent:' +
+            accent +
+            '">' +
+            '<div class="topic-left">' +
+            '<span class="topic-num">' +
+            String(idx + 1).padStart(2, "0") +
+            "</span>" +
+            '<div class="topic-info">' +
+            '<div class="topic-title">' +
+            escapeHtml(langData.title) +
+            "</div>" +
+            '<span class="topic-cat">' +
+            escapeHtml(catLabel) +
+            "</span>" +
+            "</div>" +
+            "</div>" +
+            '<span class="topic-arrow">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>' +
+            "</span>" +
+            "</button>";
+        });
+
+        topicList.innerHTML = html;
+
+        topicList.querySelectorAll(".topic-card").forEach(function (card) {
+          card.addEventListener("click", function () {
+            openTopic(card.dataset.id, true);
+          });
+        });
+      }
+
+      function openTopic(id, pushHistory) {
+        const item = manualData.find(function (x) {
+          return x.id === id;
+        });
+        if (!item) return;
+
+        activeTopicId = id;
+        const langData = item[currentLang] || item.en;
+        const catObj = manualCategories[item.category];
+        const catLabel = catObj ? (catObj[currentLang] || catObj.en) : item.category;
+
+        detailCat.textContent = catLabel;
+        detailTitle.textContent = langData.title;
+        detailBody.innerHTML = formatContent(langData.content);
+
+        const listRef = filteredItems.some(function (x) { return x.id === id; })
+          ? filteredItems
+          : manualData;
+        const pos = listRef.findIndex(function (x) { return x.id === id; });
+
+        prevTopicBtn.disabled = pos <= 0;
+        nextTopicBtn.disabled = pos < 0 || pos >= listRef.length - 1;
+
+        prevTopicBtn.onclick = function () {
+          if (pos > 0) openTopic(listRef[pos - 1].id, false);
+        };
+        nextTopicBtn.onclick = function () {
+          if (pos >= 0 && pos < listRef.length - 1) openTopic(listRef[pos + 1].id, false);
+        };
+
+        homeView.hidden = true;
+        detailView.hidden = false;
+        searchWrap.classList.add("hidden");
+        appMain.scrollTop = 0;
+
+        if (pushHistory && window.history && window.history.pushState) {
+          window.history.pushState({ topicId: id }, "", "#" + id);
+        }
+      }
+
+      function closeTopic(fromPopState) {
+        activeTopicId = null;
+        detailView.hidden = true;
+        homeView.hidden = false;
+        searchWrap.classList.remove("hidden");
+        appMain.scrollTop = 0;
+
+        if (!fromPopState && window.location.hash) {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        }
+      }
+
+      // Event Listeners
+      langButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const nextLang = btn.dataset.lang;
+          if (nextLang === currentLang) return;
+          currentLang = nextLang;
+          localStorage.setItem("ses_bms_lang", currentLang);
+          updateStaticLabels();
+          renderCategories();
+          renderTopics();
+          if (activeTopicId) {
+            openTopic(activeTopicId, false);
+          }
+        });
+      });
+
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value;
+        clearSearch.classList.toggle("visible", searchQuery.length > 0);
+        renderTopics();
+      });
+
+      clearSearch.addEventListener("click", function () {
+        searchInput.value = "";
+        searchQuery = "";
+        clearSearch.classList.remove("visible");
+        renderTopics();
+        searchInput.focus();
+      });
+
+      backBtn.addEventListener("click", function () {
+        closeTopic(false);
+      });
+
+      sosBtn.addEventListener("click", function () {
+        openTopic("departments_emergency", true);
+      });
+
+      // Handle browser / Android hardware back button
+      window.addEventListener("popstate", function (e) {
+        if (e.state && e.state.topicId) {
+          openTopic(e.state.topicId, false);
+        } else if (activeTopicId) {
+          closeTopic(true);
+        }
+      });
+
+      // Prevent pinch-zoom on iOS Safari
+      document.addEventListener("gesturestart", function (e) {
+        e.preventDefault();
+      });
+
+      // Initialize App
+      buildWatermarkGrid();
+      updateStaticLabels();
+      renderCategories();
+      renderTopics();
+
+      // Support direct hash links (e.g. #empanelled_hospitals)
+      if (window.location.hash) {
+        const hashId = window.location.hash.slice(1);
+        if (typeof manualData !== "undefined" && manualData.some(function (x) { return x.id === hashId; })) {
+          openTopic(hashId, false);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

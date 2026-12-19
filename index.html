@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Shipyard Employees Sangh (BMS)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen">
+    <div class="splash-logo-wrap">
+      <img src="logo.png" alt="BMS Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <span style="display:none; font-size:28px; font-weight:700; color:#d9531e;">BMS</span>
+    </div>
+    <div class="splash-title">Shipyard Employees Sangh (BMS)</div>
+    <div class="splash-sub">Cochin Shipyard Limited</div>
+  </div>
+
+  <!-- LOGIN SCREEN (One-Time Login, Auto-Opens Thereafter) -->
+  <div id="loginView" class="login-wrap hidden">
+    <div class="card" style="padding: 18px;">
+      <div style="text-align:center; margin-bottom:14px;">
+        <div style="font-size:15px; font-weight:700; color:var(--primary-dark);">Shipyard Employees Sangh (BMS)</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:2px;">Cochin Shipyard Limited • Member Login</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Phone Number (10 digits)</label>
+        <input type="tel" id="loginPhone" class="form-control" placeholder="e.g. 9847000001" maxlength="10" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="loginPass" class="form-control" placeholder="Enter password" />
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="handleLogin()">Login</button>
+      <div id="loginError" style="color:var(--danger); font-size:11px; margin-top:8px; text-align:center;"></div>
+
+      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); font-size:10px; color:var(--muted);">
+        <b>Demo Accounts:</b><br/>
+        • Admin: <b>9847000001</b> / Pass: <b>1234</b><br/>
+        • Treasurer: <b>9847000002</b> / Pass: <b>1234</b><br/>
+        • Committee: <b>9847000003</b> / Pass: <b>1234</b><br/>
+        • Member (1st Login): <b>9847000004</b> / Temp: <b>bms123</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORCE PASSWORD CHANGE SCREEN (First Login / Reset) -->
+  <div id="changePassView" class="login-wrap hidden">
+    <div class="card" style="padding:18px;">
+      <div class="card-title">Set New Password</div>
+      <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">
+        For security, please set your own password on first login.
+      </p>
+      <div class="form-group">
+        <label class="form-label">New Password</label>
+        <input type="password" id="newPass1" class="form-control" placeholder="Minimum 4 characters" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" id="newPass2" class="form-control" placeholder="Re-enter password" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveNewPassword()">Save & Continue</button>
+      <div id="passError" style="color:var(--danger); font-size:11px; margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="mainApp" class="app-shell hidden">
+    <!-- FIXED TOP HEADER (No Logout) -->
+    <header class="top-header">
+      <img src="logo.png" class="header-logo" alt="Logo" onerror="this.style.display='none';" />
+      <div>
+        <div class="header-title">Shipyard Employees Sangh (BMS)</div>
+        <div class="header-sub">Cochin Shipyard Limited</div>
+      </div>
+    </header>
+
+    <!-- Live News Ticker -->
+    <div class="news-bar">
+      <div class="news-badge">LIVE</div>
+      <div id="liveNewsText" class="news-track">Welcome to Shipyard Employees Sangh (BMS) Official Mobile App!</div>
+    </div>
+
+    <!-- CONTENT VIEWS -->
+    <main class="page-content">
+
+      <!-- 1. HOME TAB -->
+      <section id="tab-home" class="section-view active">
+        <div class="card welcome-card">
+          <div class="namaste-text" id="homeNamaste">Namaste</div>
+          <div class="meta-row" id="homeBadges"></div>
+          <div id="homeCommitteeBox" style="margin-top:8px; padding-top:8px; border-top:1px solid #fed7aa; font-size:11px;"></div>
+        </div>
+
+        <!-- Subscription & Loan Status -->
+        <div class="card">
+          <div class="card-title">Subscription & Loan Status</div>
+          <div class="form-row-2">
+            <div style="background:#f8fafc; padding:8px; border-radius:7px; border:1px solid var(--border);">
+              <div style="font-size:10px; color:var(--muted);">Monthly Subscription</div>
+              <div id="homeSubStatus" style="font-weight:700; margin-top:2px;">-</div>
+            </div>
+            <div style="background:#f8fafc; padding:8px; border-radius:7px; border:1px solid var(--border);">
+              <div style="font-size:10px; color:var(--muted);">Dual Loan</div>
+              <div id="homeLoanStatus" style="font-weight:700; margin-top:2px;">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Tools -->
+        <div class="card">
+          <div class="card-title">Services & Tools</div>
+          <div class="quick-grid">
+            <button class="quick-btn" onclick="openFuturePage('Salary Calculator')"><span class="quick-icon">💰</span>Salary Calc</button>
+            <button class="quick-btn" onclick="openFuturePage('Tax Calculator')"><span class="quick-icon">🧾</span>Tax Calc</button>
+            <button class="quick-btn" onclick="openFuturePage('Ship Theory')"><span class="quick-icon">🚢</span>Ship Theory</button>
+            <button class="quick-btn" onclick="switchTab('members')"><span class="quick-icon">🩸</span>Blood Search</button>
+            <button class="quick-btn" onclick="switchTab('grievance')"><span class="quick-icon">📝</span>Grievances</button>
+            <button class="quick-btn" onclick="openMyProfile()"><span class="quick-icon">🪪</span>My Profile</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MEMBERS DIRECTORY TAB -->
+      <section id="tab-members" class="section-view">
+        <div class="card" style="padding:9px;">
+          <input type="text" id="dirSearch" class="form-control" placeholder="Search Name, Code No., or Phone..." oninput="renderDirectory()" style="margin-bottom:7px;" />
+          <div class="chip-row" id="bloodChips"></div>
+          <div class="form-row-2">
+            <select id="filterDistrict" class="form-control" onchange="renderDirectory()"></select>
+            <select id="filterSection" class="form-control" onchange="renderDirectory()"></select>
+          </div>
+        </div>
+
+        <div id="dirCount" style="font-size:11px; color:var(--muted); margin:0 2px 6px;"></div>
+        <div id="directoryList"></div>
+      </section>
+
+      <!-- 3. GRIEVANCES TAB -->
+      <section id="tab-grievance" class="section-view">
+        <div class="card">
+          <div class="card-title">Submit Grievance / Suggestion</div>
+          <div class="form-group">
+            <textarea id="grievanceText" rows="3" class="form-control" placeholder="Write your concern or suggestion here..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="submitGrievance()">Submit</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title" id="grievanceListTitle">My Grievances</div>
+          <div id="grievanceList"></div>
+        </div>
+      </section>
+
+      <!-- 4. OFFICE / ADMIN / TREASURER PANEL -->
+      <section id="tab-office" class="section-view">
+        <div class="card">
+          <div class="card-title">
+            <span>Office Bearers & Admin Panel</span>
+            <button id="btnAddMember" class="btn btn-primary btn-sm" onclick="openMemberForm()">+ Add Member</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="openNewsModal()">📢 Update Live News</button>
+            <button id="btnTreasurerView" class="btn btn-success btn-sm hidden" onclick="toggleTreasurerMode()">✅ Subscription (Treasurer)</button>
+          </div>
+        </div>
+
+        <!-- Treasurer Quick Subscription Panel -->
+        <div id="treasurerPanel" class="card hidden">
+          <div class="card-title">Monthly Subscription Entry (Treasurer Only)</div>
+          <div id="treasurerList"></div>
+        </div>
+
+        <!-- Office Member Management List -->
+        <div class="card">
+          <div class="card-title">Member Management</div>
+          <input type="text" id="officeSearch" class="form-control" placeholder="Search Name / Code No..." oninput="renderOfficeList()" style="margin-bottom:8px;" />
+          <div id="officeMemberList"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FIXED BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>Home
+      </button>
+      <button class="nav-item" data-tab="members" onclick="switchTab('members')">
+        <span class="nav-icon">👥</span>Members
+      </button>
+      <button class="nav-item" data-tab="grievance" onclick="switchTab('grievance')">
+        <span class="nav-icon">📩</span>Grievances
+      </button>
+      <button class="nav-item hidden" id="navOffice" data-tab="office" onclick="switchTab('office')">
+        <span class="nav-icon">🛡️</span>Office
+      </button>
+    </nav>
+
+    <!-- FIXED BOTTOM FOOTER -->
+    <footer class="app-footer">
+      Shipyard Employees Sangh | VT Software | 2027
+    </footer>
+  </div>
+
+  <!-- MODAL: MEMBER DETAILS + IMMUTABLE ADMIN REMARKS -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong id="detailTitle" style="font-size:14px;">Member Details</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT MEMBER -->
+  <div id="memberFormModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong id="formModalTitle" style="font-size:14px;">Add Member</strong>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('memberFormModal')">✕</button>
+      </div>
+      <input type="hidden" id="editMemberId" />
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Name *</label>
+          <input type="text" id="fName" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Code Number *</label>
+          <input type="text" id="fCode" class="form-control" />
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" id="fPhone" class="form-control" maxlength="10" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Blood Group</label>
+          <select id="fBlood" class="form-control">
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Current Section</label>
+          <input type="text" id="fSection" class="form-control" placeholder="e.g. Hull Shop" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Assigned Committee Member</label>
+          <select id="fCommittee" class="form-control"></select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" id="fDob" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">District</label>
+          <select id="fDistrict" class="form-control"></select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Place</label>
+          <input type="text" id="fPlace" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email ID</label>
+          <input type="email" id="fEmail" class="form-control" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Address</label>
+        <textarea id="fAddress" rows="2" class="form-control"></textarea>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Dual Loan (if any)</label>
+          <input type="text" id="fLoan" class="form-control" placeholder="e.g. ₹2,500 / month" />
+        </div>
+        <div class="form-group" id="roleFieldWrap">
+          <label class="form-label">Role (Admin Only)</label>
+          <select id="fRole" class="form-control">
+            <option value="member">Member</option>
+            <option value="committee">Committee Member</option>
+            <option value="treasurer">Treasurer</option>
+            <option value="secretary">Secretary</option>
+            <option value="president">President</option>
+            <option value="super_admin">Super Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" id="tempPassWrap">
+        <label class="form-label">Temporary Password (New Member)</label>
+        <input type="text" id="fTempPass" class="form-control" value="bms123" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveMemberForm()">Save Member</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
