@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#091E3A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Shipyard Employees Sangh (BMS) | Info Portal</title>
+  <title>Shipyard Employees Sangh (BMS) | Cochin Shipyard</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,7 +52,6 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', 'Noto Sans Devanagari', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
       line-height: 1.45;
-      /* Lock against Android/iOS system font-size blowout */
       -webkit-text-size-adjust: 100% !important;
       -moz-text-size-adjust: 100% !important;
       text-size-adjust: 100% !important;
@@ -118,9 +117,9 @@
     .wm-corner-mark {
       position: fixed;
       right: 10px;
-      bottom: 36px;
+      bottom: 26px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 1px;
       color: #0F2F5C;
@@ -149,7 +148,7 @@
       flex: 0 0 auto;
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 65%, var(--navy-soft) 100%);
       color: #FFFFFF;
-      padding: 10px 12px 9px 12px;
+      padding: 9px 12px 9px 12px;
       border-bottom: 2.5px solid var(--saffron);
       box-shadow: 0 3px 10px rgba(9, 30, 58, 0.18);
       z-index: 30;
@@ -158,8 +157,6 @@
     .header-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       margin-bottom: 8px;
     }
 
@@ -210,7 +207,7 @@
     }
 
     .brand-title {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: 0.15px;
       line-height: 1.2;
@@ -221,7 +218,7 @@
     }
 
     .brand-sub {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 500;
       color: #CBD5E1;
       line-height: 1.25;
@@ -229,28 +226,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       margin-top: 1px;
-    }
-
-    .sos-btn {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(234, 88, 12, 0.92);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 20px;
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 0.3px;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .sos-btn:active {
-      transform: scale(0.95);
-      background: #C2410C;
     }
 
     /* 4-Language Switcher */
@@ -287,19 +262,26 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
     }
 
-    /* Search Box */
-    .search-wrap {
-      position: relative;
+    /* 50/50 Row: Half Search Bar + Half Category Dropdown */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
       margin-top: 8px;
     }
 
-    .search-wrap.hidden {
+    .controls-row.hidden {
       display: none;
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 0;
     }
 
     .search-icon {
       position: absolute;
-      left: 11px;
+      left: 9px;
       top: 50%;
       transform: translateY(-50%);
       color: #64748B;
@@ -308,35 +290,35 @@
 
     .search-input {
       width: 100%;
-      height: 34px;
+      height: 33px;
       border: none;
       border-radius: 8px;
       background: #FFFFFF;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 13px;
-      padding: 0 32px 0 33px;
+      font-size: 12.5px;
+      padding: 0 26px 0 28px;
       outline: none;
       box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
     .search-input::placeholder {
       color: #94A3B8;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .clear-btn {
       position: absolute;
-      right: 6px;
+      right: 5px;
       top: 50%;
       transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border: none;
       background: #E2E8F0;
       color: #334155;
       border-radius: 50%;
-      font-size: 15px;
+      font-size: 13px;
       line-height: 1;
       cursor: pointer;
       display: none;
@@ -346,6 +328,45 @@
 
     .clear-btn.visible {
       display: flex;
+    }
+
+    /* Category Dropdown Box */
+    .cat-select-wrap {
+      position: relative;
+      min-width: 0;
+    }
+
+    .cat-select {
+      width: 100%;
+      height: 33px;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      border: none;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--navy-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 26px 0 10px;
+      outline: none;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .cat-select-arrow {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--navy-main);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
     }
 
     /* ---------- SCROLLABLE CONTENT AREA ---------- */
@@ -359,49 +380,12 @@
       position: relative;
     }
 
-    /* Category Pills Strip */
-    .cat-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 2px 0 8px 0;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .cat-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-chip {
-      flex: 0 0 auto;
-      border: 1px solid var(--border-light);
-      background: var(--card-solid);
-      color: var(--text-sub);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 18px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.15s ease;
-    }
-
-    .cat-chip.active {
-      background: var(--navy-main);
-      color: #FFFFFF;
-      border-color: var(--navy-main);
-      box-shadow: 0 2px 8px rgba(15, 47, 92, 0.25);
-    }
-
     /* Meta Info Bar */
     .meta-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 2px 2px 8px 2px;
+      margin: 0 2px 8px 2px;
     }
 
     .count-badge {
@@ -670,7 +654,7 @@
 
     .detail-wm-foot {
       text-align: right;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.8px;
       color: #0F2F5C;
@@ -707,34 +691,28 @@
       background: #E2E8F0;
     }
 
-    /* ---------- LOCKED MINIMAL FOOTER ---------- */
+    /* ---------- LOCKED ULTRA-COMPACT FOOTER ---------- */
 
     .app-footer {
       flex: 0 0 auto;
-      height: 30px;
+      height: 22px;
       background: rgba(255, 255, 255, 0.96);
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid #E5EAF2;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      color: #475569;
-      letter-spacing: 0.3px;
+      font-size: 9.5px;
+      font-weight: 500;
+      color: #64748B;
+      letter-spacing: 0.35px;
       z-index: 30;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .app-footer .sep {
       color: #CBD5E1;
-      font-weight: 400;
-    }
-
-    .app-footer .vt-brand {
-      color: var(--navy-main);
-      font-weight: 800;
     }
   </style>
 </head>
@@ -764,15 +742,9 @@
           </div>
           <div class="brand-text">
             <h1 class="brand-title">Shipyard Employees Sangh (BMS)</h1>
-            <p class="brand-sub" id="brandSub">Cochin Shipyard Limited • Info Guide</p>
+            <p class="brand-sub">Cochin Shipyard</p>
           </div>
         </div>
-        <button type="button" class="sos-btn" id="sosBtn" title="Emergency Contacts" aria-label="Emergency Contacts">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span>SOS</span>
-        </button>
       </div>
 
       <!-- 4-Language Switcher Bar -->
@@ -783,23 +755,32 @@
         <button type="button" class="lang-btn" data-lang="ta" role="tab">தமிழ்</button>
       </div>
 
-      <!-- Compact Search Bar (Hidden while reading detail) -->
-      <div class="search-wrap" id="searchWrap">
-        <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="search" id="searchInput" class="search-input" placeholder="വിഷയങ്ങൾ തിരയുക..." autocomplete="off" />
-        <button type="button" id="clearSearch" class="clear-btn" aria-label="Clear search">&times;</button>
+      <!-- 50/50 Row: Search Bar (Left) + Category Dropdown (Right) -->
+      <div class="controls-row" id="controlsRow">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="തിരയുക..." autocomplete="off" />
+          <button type="button" id="clearSearch" class="clear-btn" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="cat-select-wrap">
+          <select id="categorySelect" class="cat-select" aria-label="Select Category"></select>
+          <span class="cat-select-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </div>
       </div>
     </header>
 
     <!-- SCROLLABLE MAIN CONTENT AREA -->
     <main class="app-main" id="appMain">
 
-      <!-- HOME VIEW: Category Filter + Topic Headings -->
+      <!-- HOME VIEW: Topic Headings List -->
       <section id="homeView" class="home-view">
-        <div class="cat-strip" id="catStrip" aria-label="Categories"></div>
-
         <div class="meta-bar">
           <span class="count-badge" id="resultCount">0 Topics</span>
           <span class="hint-text" id="tapHint">വായിക്കാൻ തൊടുക</span>
@@ -839,11 +820,11 @@
 
     </main>
 
-    <!-- LOCKED MINIMAL FOOTER -->
+    <!-- LOCKED ULTRA-COMPACT FOOTER -->
     <footer class="app-footer">
       <span>SES (BMS)</span>
       <span class="sep">|</span>
-      <span class="vt-brand">VT SOFT</span>
+      <span>VT SOFT</span>
       <span class="sep">|</span>
       <span>2027</span>
     </footer>
@@ -860,9 +841,8 @@
 
       const UI_TEXT = {
         ml: {
-          sub: "Cochin Shipyard Limited • ജീവനക്കാരുടെ കൈപ്പുസ്തകം",
-          search: "വിഷയങ്ങൾ തിരയുക (ഉദാ: LTC, EPF, ലീവ്, ഹോസ്പിറ്റൽ)...",
-          all: "എല്ലാം",
+          search: "തിരയുക...",
+          all: "എല്ലാ വിഭാഗങ്ങളും",
           topics: "വിഷയങ്ങൾ",
           hint: "വായിക്കാൻ തൊടുക",
           back: "തിരികെ",
@@ -871,9 +851,8 @@
           empty: "നിങ്ങൾ തിരഞ്ഞ വിവരങ്ങൾ കണ്ടെത്തിയില്ല."
         },
         en: {
-          sub: "Cochin Shipyard Limited • Employee Info Portal",
-          search: "Search topics (e.g. LTC, EPF, Leave, Hospital)...",
-          all: "All",
+          search: "Search...",
+          all: "All Categories",
           topics: "Topics",
           hint: "Tap to read",
           back: "Back",
@@ -882,9 +861,8 @@
           empty: "No matching topics found."
         },
         hi: {
-          sub: "Cochin Shipyard Limited • कर्मचारी सूचना पोर्टल",
-          search: "विषय खोजें (जैसे: LTC, EPF, अवकाश, अस्पताल)...",
-          all: "सभी",
+          search: "खोजें...",
+          all: "सभी श्रेणियाँ",
           topics: "विषय",
           hint: "पढ़ने के लिए टैप करें",
           back: "वापस",
@@ -893,9 +871,8 @@
           empty: "कोई संबंधित जानकारी नहीं मिली।"
         },
         ta: {
-          sub: "Cochin Shipyard Limited • ஊழியர் தகவல் வழிகாட்டி",
-          search: "தலைப்புகளைத் தேடுங்கள் (எ.கா: LTC, EPF, விடுப்பு)...",
-          all: "அனைத்தும்",
+          search: "தேடு...",
+          all: "அனைத்து பிரிவுகள்",
           topics: "தலைப்புகள்",
           hint: "படிக்கத் தொடவும்",
           back: "பின்செல்",
@@ -913,7 +890,8 @@
         benefits: "#D97706",
         retirement: "#0284C7",
         welfare: "#DB2777",
-        workplace: "#334155"
+        workplace: "#334155",
+        phones: "#0D9488"
       };
 
       let currentLang = localStorage.getItem("ses_bms_lang") || "ml";
@@ -926,11 +904,10 @@
 
       // DOM Elements
       const appMain = document.getElementById("appMain");
-      const brandSub = document.getElementById("brandSub");
-      const searchWrap = document.getElementById("searchWrap");
+      const controlsRow = document.getElementById("controlsRow");
       const searchInput = document.getElementById("searchInput");
       const clearSearch = document.getElementById("clearSearch");
-      const catStrip = document.getElementById("catStrip");
+      const categorySelect = document.getElementById("categorySelect");
       const resultCount = document.getElementById("resultCount");
       const tapHint = document.getElementById("tapHint");
       const topicList = document.getElementById("topicList");
@@ -945,11 +922,9 @@
       const detailBody = document.getElementById("detailBody");
       const prevTopicBtn = document.getElementById("prevTopicBtn");
       const nextTopicBtn = document.getElementById("nextTopicBtn");
-      const sosBtn = document.getElementById("sosBtn");
       const wmGrid = document.getElementById("wmGrid");
       const langButtons = document.querySelectorAll(".lang-btn");
 
-      // Build subtle diagonal screenshot watermark grid
       function buildWatermarkGrid() {
         if (!wmGrid) return;
         let html = "";
@@ -966,7 +941,6 @@
           .replace(/>/g, "&gt;");
       }
 
-      // Auto-link phone numbers and emails inside reader view
       function linkifyContacts(htmlText) {
         htmlText = htmlText.replace(
           /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g,
@@ -982,7 +956,6 @@
         return htmlText;
       }
 
-      // Highlight text before first colon in bullet lines
       function formatLeadKey(safeLine) {
         const idx = safeLine.indexOf(":");
         if (idx > 0 && idx <= 55 && !safeLine.slice(0, idx).includes("http")) {
@@ -1022,7 +995,6 @@
       function updateStaticLabels() {
         const t = UI_TEXT[currentLang];
         document.documentElement.lang = currentLang;
-        brandSub.textContent = t.sub;
         searchInput.placeholder = t.search;
         tapHint.textContent = t.hint;
         backLabel.textContent = t.back;
@@ -1037,39 +1009,19 @@
         });
       }
 
-      function renderCategories() {
+      function renderCategoryDropdown() {
         const t = UI_TEXT[currentLang];
-        let html =
-          '<button type="button" class="cat-chip' +
-          (currentCategory === "all" ? " active" : "") +
-          '" data-cat="all">' +
-          escapeHtml(t.all) +
-          "</button>";
+        let html = '<option value="all">' + escapeHtml(t.all) + "</option>";
 
         if (typeof manualCategories !== "undefined") {
           Object.keys(manualCategories).forEach(function (key) {
             const label = manualCategories[key][currentLang] || manualCategories[key].en;
-            const activeClass = currentCategory === key ? " active" : "";
-            html +=
-              '<button type="button" class="cat-chip' +
-              activeClass +
-              '" data-cat="' +
-              key +
-              '">' +
-              escapeHtml(label) +
-              "</button>";
+            html += '<option value="' + key + '">' + escapeHtml(label) + "</option>";
           });
         }
 
-        catStrip.innerHTML = html;
-
-        catStrip.querySelectorAll(".cat-chip").forEach(function (chip) {
-          chip.addEventListener("click", function () {
-            currentCategory = chip.dataset.cat;
-            renderCategories();
-            renderTopics();
-          });
-        });
+        categorySelect.innerHTML = html;
+        categorySelect.value = currentCategory;
       }
 
       function computeFilteredItems() {
@@ -1184,7 +1136,7 @@
 
         homeView.hidden = true;
         detailView.hidden = false;
-        searchWrap.classList.add("hidden");
+        controlsRow.classList.add("hidden");
         appMain.scrollTop = 0;
 
         if (pushHistory && window.history && window.history.pushState) {
@@ -1196,7 +1148,7 @@
         activeTopicId = null;
         detailView.hidden = true;
         homeView.hidden = false;
-        searchWrap.classList.remove("hidden");
+        controlsRow.classList.remove("hidden");
         appMain.scrollTop = 0;
 
         if (!fromPopState && window.location.hash) {
@@ -1214,12 +1166,18 @@
           currentLang = nextLang;
           localStorage.setItem("ses_bms_lang", currentLang);
           updateStaticLabels();
-          renderCategories();
+          renderCategoryDropdown();
           renderTopics();
           if (activeTopicId) {
             openTopic(activeTopicId, false);
           }
         });
+      });
+
+      categorySelect.addEventListener("change", function () {
+        currentCategory = categorySelect.value;
+        renderTopics();
+        appMain.scrollTop = 0;
       });
 
       searchInput.addEventListener("input", function () {
@@ -1240,10 +1198,6 @@
         closeTopic(false);
       });
 
-      sosBtn.addEventListener("click", function () {
-        openTopic("departments_emergency", true);
-      });
-
       // Handle browser / Android hardware back button
       window.addEventListener("popstate", function (e) {
         if (e.state && e.state.topicId) {
@@ -1261,10 +1215,10 @@
       // Initialize App
       buildWatermarkGrid();
       updateStaticLabels();
-      renderCategories();
+      renderCategoryDropdown();
       renderTopics();
 
-      // Support direct hash links (e.g. #empanelled_hospitals)
+      // Support direct hash links (e.g. #important_phone_numbers)
       if (window.location.hash) {
         const hashId = window.location.hash.slice(1);
         if (typeof manualData !== "undefined" && manualData.some(function (x) { return x.id === hashId; })) {
