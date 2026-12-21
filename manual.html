@@ -6,16 +6,26 @@
   <meta name="theme-color" content="#091E3A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Shipyard Employees Sangh (BMS) | Cochin Shipyard</title>
+  <title>SES Smart Desk | Shipyard Employees Sangh (BMS)</title>
   <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-21G1BS7S3S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-21G1BS7S3S');
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================
-       Shipyard Employees Sangh (BMS) - Mobile Compact Info Portal
-       Zoom & Font-Scale Protected Layout (Strict px sizing)
+       SES Smart Desk - Shipyard Employees Sangh (BMS)
+       Mobile Compact Info Portal (Strict px sizing)
        ========================================================= */
 
     :root {
@@ -57,6 +67,105 @@
       text-size-adjust: 100% !important;
       touch-action: manipulation;
       overscroll-behavior: none;
+    }
+
+    /* ---------- SPLASH SCREEN ---------- */
+
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 38%, #1B4985 0%, #0F2F5C 48%, #07162B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: splashReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .splash-logo-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--saffron);
+      box-shadow: 0 0 0 6px rgba(234, 88, 12, 0.18), 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .splash-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .splash-fallback {
+      display: none;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--saffron);
+      letter-spacing: 1px;
+    }
+
+    .splash-logo-ring.logo-fallback .splash-fallback {
+      display: block;
+    }
+
+    .splash-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 0.25px;
+      line-height: 1.3;
+      max-width: 320px;
+    }
+
+    .splash-divider {
+      width: 48px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--saffron);
+      margin: 10px 0 9px 0;
+    }
+
+    .splash-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #CBD5E1;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
     }
 
     /* ---------- WATERMARK LAYERS ---------- */
@@ -117,7 +226,7 @@
     .wm-corner-mark {
       position: fixed;
       right: 10px;
-      bottom: 26px;
+      bottom: 23px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 9.5px;
       font-weight: 700;
@@ -148,7 +257,7 @@
       flex: 0 0 auto;
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 65%, var(--navy-soft) 100%);
       color: #FFFFFF;
-      padding: 9px 12px 9px 12px;
+      padding: calc(9px + env(safe-area-inset-top, 0px)) 12px 9px 12px;
       border-bottom: 2.5px solid var(--saffron);
       box-shadow: 0 3px 10px rgba(9, 30, 58, 0.18);
       z-index: 30;
@@ -691,22 +800,23 @@
       background: #E2E8F0;
     }
 
-    /* ---------- LOCKED ULTRA-COMPACT FOOTER ---------- */
+    /* ---------- LOCKED ULTRA-SLIM FOOTER ---------- */
 
     .app-footer {
       flex: 0 0 auto;
-      height: 22px;
+      height: 19px;
       background: rgba(255, 255, 255, 0.96);
       border-top: 1px solid #E5EAF2;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 500;
       color: #64748B;
       letter-spacing: 0.35px;
+      line-height: 1;
       z-index: 30;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -717,6 +827,19 @@
   </style>
 </head>
 <body>
+
+  <!-- STARTUP SPLASH SCREEN (1 Second) -->
+  <div class="splash-screen" id="splashScreen" role="status" aria-label="Loading SES Smart Desk">
+    <div class="splash-inner">
+      <div class="splash-logo-ring" id="splashLogoRing">
+        <img src="logo.png" alt="SES (BMS) Logo" class="splash-logo" onerror="this.parentElement.classList.add('logo-fallback'); this.style.display='none';" />
+        <span class="splash-fallback">SES</span>
+      </div>
+      <div class="splash-title">Shipyard Employees Sangh (BMS)</div>
+      <div class="splash-divider"></div>
+      <div class="splash-sub">SES Smart Desk • Cochin Shipyard</div>
+    </div>
+  </div>
 
   <!-- Background Logo Watermark Layer (12% opacity) -->
   <div class="wm-bg-layer" aria-hidden="true">
@@ -820,7 +943,7 @@
 
     </main>
 
-    <!-- LOCKED ULTRA-COMPACT FOOTER -->
+    <!-- LOCKED ULTRA-SLIM FOOTER -->
     <footer class="app-footer">
       <span>SES (BMS)</span>
       <span class="sep">|</span>
@@ -838,6 +961,18 @@
   <script>
     (function () {
       "use strict";
+
+      // Dismiss Startup Splash Screen after 1 second
+      (function initSplash() {
+        const splash = document.getElementById("splashScreen");
+        if (!splash) return;
+        setTimeout(function () {
+          splash.classList.add("fade-out");
+          setTimeout(function () {
+            splash.style.display = "none";
+          }, 380);
+        }, 1000);
+      })();
 
       const UI_TEXT = {
         ml: {
@@ -924,6 +1059,12 @@
       const nextTopicBtn = document.getElementById("nextTopicBtn");
       const wmGrid = document.getElementById("wmGrid");
       const langButtons = document.querySelectorAll(".lang-btn");
+
+      function trackEvent(eventName, params) {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, params || {});
+        }
+      }
 
       function buildWatermarkGrid() {
         if (!wmGrid) return;
@@ -1119,6 +1260,12 @@
         detailTitle.textContent = langData.title;
         detailBody.innerHTML = formatContent(langData.content);
 
+        trackEvent("view_topic", {
+          topic_id: id,
+          topic_category: item.category,
+          language: currentLang
+        });
+
         const listRef = filteredItems.some(function (x) { return x.id === id; })
           ? filteredItems
           : manualData;
@@ -1165,6 +1312,7 @@
           if (nextLang === currentLang) return;
           currentLang = nextLang;
           localStorage.setItem("ses_bms_lang", currentLang);
+          trackEvent("switch_language", { language: currentLang });
           updateStaticLabels();
           renderCategoryDropdown();
           renderTopics();
@@ -1176,6 +1324,7 @@
 
       categorySelect.addEventListener("change", function () {
         currentCategory = categorySelect.value;
+        trackEvent("filter_category", { category: currentCategory, language: currentLang });
         renderTopics();
         appMain.scrollTop = 0;
       });
