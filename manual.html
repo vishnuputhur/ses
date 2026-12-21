@@ -70,7 +70,7 @@
       overscroll-behavior: none;
     }
 
-    /* ---------- SPLASH SCREEN (Smooth 1s Reveal + Brief Hold + 1s Fade Out = ~2.4s) ---------- */
+    /* ---------- SPLASH SCREEN (1s Fade-In + 1.5s Hold + 1s Fade-Out = 3.5s Total) ---------- */
 
     .splash-screen {
       position: fixed;
@@ -891,7 +891,7 @@
 </head>
 <body>
 
-  <!-- STARTUP SPLASH SCREEN (1s Fade-In + 0.4s Hold + 1s Fade-Out = 2.4s Total) -->
+  <!-- STARTUP SPLASH SCREEN (1s Fade-In + 1.5s Hold + 1s Fade-Out = 3.5s Total) -->
   <div class="splash-screen" id="splashScreen" role="status" aria-label="Loading SES Smart Desk">
     <div class="splash-frame">
       <div class="splash-inner">
@@ -1030,9 +1030,9 @@
 
       // Startup Splash Screen Timeline:
       // 0.0s - 1.0s: Smooth fade-in reveal (CSS animation 1s)
-      // 1.0s - 1.4s: Brief crisp hold (0.4s)
-      // 1.4s - 2.4s: Smooth slow fade-out (CSS transition 1s)
-      // Total duration: 2.4 seconds
+      // 1.0s - 2.5s: Crisp hold (1.5s)
+      // 2.5s - 3.5s: Smooth slow fade-out (CSS transition 1s)
+      // Total duration: 3.5 seconds
       (function initSplash() {
         const splash = document.getElementById("splashScreen");
         if (!splash) return;
@@ -1041,7 +1041,7 @@
           setTimeout(function () {
             splash.style.display = "none";
           }, 1050);
-        }, 1400);
+        }, 2500);
       })();
 
       const UI_TEXT = {
