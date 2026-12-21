@@ -33,6 +33,7 @@
       --navy-main: #0F2F5C;
       --navy-soft: #1B4985;
       --saffron: #EA580C;
+      --saffron-bright: #F97316;
       --saffron-light: #FFF7ED;
       --bg-page: #F2F5FA;
       --card-bg: rgba(255, 255, 255, 0.90);
@@ -69,20 +70,20 @@
       overscroll-behavior: none;
     }
 
-    /* ---------- SPLASH SCREEN ---------- */
+    /* ---------- SPLASH SCREEN (Smooth 1s Reveal + Brief Hold + 1s Fade Out = ~2.4s) ---------- */
 
     .splash-screen {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 50% 38%, #1B4985 0%, #0F2F5C 48%, #07162B 100%);
+      background: radial-gradient(circle at 50% 40%, #1B4985 0%, #0F2F5C 48%, #07162B 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px)) 12px;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
     }
 
     .splash-screen.fade-out {
@@ -91,15 +92,59 @@
       pointer-events: none;
     }
 
+    /* Orange Box Frame Border Around the Entire Phone Screen */
+    .splash-frame {
+      width: 100%;
+      max-width: 576px;
+      height: 100%;
+      border: 2.5px solid var(--saffron-bright);
+      border-radius: 16px;
+      box-shadow:
+        inset 0 0 0 4px rgba(249, 115, 22, 0.14),
+        0 0 18px rgba(249, 115, 22, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      opacity: 0;
+      animation: splashFadeIn 1s ease-out forwards;
+    }
+
+    /* Subtle inner corner accent border */
+    .splash-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(251, 146, 60, 0.40);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
     .splash-inner {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      animation: splashReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: scale(0.94);
+      animation: splashScaleIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes splashReveal {
+    .splash-screen.fade-out .splash-inner {
+      transform: scale(1.03);
+      transition: transform 1s ease-in-out;
+    }
+
+    @keyframes splashFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes splashScaleIn {
       from {
         opacity: 0;
         transform: scale(0.92) translateY(8px);
@@ -111,22 +156,22 @@
     }
 
     .splash-logo-ring {
-      width: 104px;
-      height: 104px;
+      width: 106px;
+      height: 106px;
       border-radius: 50%;
       background: #FFFFFF;
-      border: 3px solid var(--saffron);
-      box-shadow: 0 0 0 6px rgba(234, 88, 12, 0.18), 0 12px 30px rgba(0, 0, 0, 0.35);
+      border: 3px solid var(--saffron-bright);
+      box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.20), 0 12px 30px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .splash-logo {
-      width: 84px;
-      height: 84px;
+      width: 86px;
+      height: 86px;
       object-fit: contain;
       display: block;
     }
@@ -149,23 +194,31 @@
       color: #FFFFFF;
       letter-spacing: 0.25px;
       line-height: 1.3;
-      max-width: 320px;
+      max-width: 310px;
     }
 
     .splash-divider {
-      width: 48px;
+      width: 52px;
       height: 2.5px;
       border-radius: 2px;
-      background: var(--saffron);
-      margin: 10px 0 9px 0;
+      background: var(--saffron-bright);
+      margin: 11px 0 10px 0;
     }
 
     .splash-sub {
       font-size: 12px;
       font-weight: 600;
-      color: #CBD5E1;
-      letter-spacing: 0.8px;
+      color: #FDBA74;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
+    }
+
+    .splash-org {
+      font-size: 11px;
+      font-weight: 500;
+      color: #CBD5E1;
+      margin-top: 3px;
+      letter-spacing: 0.4px;
     }
 
     /* ---------- WATERMARK LAYERS ---------- */
@@ -335,6 +388,16 @@
       overflow: hidden;
       text-overflow: ellipsis;
       margin-top: 1px;
+    }
+
+    .brand-sub .smart-desk-label {
+      color: #FDBA74;
+      font-weight: 700;
+    }
+
+    .brand-sub .sub-sep {
+      margin: 0 5px;
+      color: rgba(203, 213, 225, 0.55);
     }
 
     /* 4-Language Switcher */
@@ -828,16 +891,19 @@
 </head>
 <body>
 
-  <!-- STARTUP SPLASH SCREEN (1 Second) -->
+  <!-- STARTUP SPLASH SCREEN (1s Fade-In + 0.4s Hold + 1s Fade-Out = 2.4s Total) -->
   <div class="splash-screen" id="splashScreen" role="status" aria-label="Loading SES Smart Desk">
-    <div class="splash-inner">
-      <div class="splash-logo-ring" id="splashLogoRing">
-        <img src="logo.png" alt="SES (BMS) Logo" class="splash-logo" onerror="this.parentElement.classList.add('logo-fallback'); this.style.display='none';" />
-        <span class="splash-fallback">SES</span>
+    <div class="splash-frame">
+      <div class="splash-inner">
+        <div class="splash-logo-ring" id="splashLogoRing">
+          <img src="logo.png" alt="SES (BMS) Logo" class="splash-logo" onerror="this.parentElement.classList.add('logo-fallback'); this.style.display='none';" />
+          <span class="splash-fallback">SES</span>
+        </div>
+        <div class="splash-title">Shipyard Employees Sangh (BMS)</div>
+        <div class="splash-divider"></div>
+        <div class="splash-sub">Smart Desk</div>
+        <div class="splash-org">Cochin Shipyard</div>
       </div>
-      <div class="splash-title">Shipyard Employees Sangh (BMS)</div>
-      <div class="splash-divider"></div>
-      <div class="splash-sub">SES Smart Desk • Cochin Shipyard</div>
     </div>
   </div>
 
@@ -865,7 +931,7 @@
           </div>
           <div class="brand-text">
             <h1 class="brand-title">Shipyard Employees Sangh (BMS)</h1>
-            <p class="brand-sub">Cochin Shipyard</p>
+            <p class="brand-sub"><span class="smart-desk-label">Smart Desk</span><span class="sub-sep">|</span>Cochin Shipyard</p>
           </div>
         </div>
       </div>
@@ -962,7 +1028,11 @@
     (function () {
       "use strict";
 
-      // Dismiss Startup Splash Screen after 1 second
+      // Startup Splash Screen Timeline:
+      // 0.0s - 1.0s: Smooth fade-in reveal (CSS animation 1s)
+      // 1.0s - 1.4s: Brief crisp hold (0.4s)
+      // 1.4s - 2.4s: Smooth slow fade-out (CSS transition 1s)
+      // Total duration: 2.4 seconds
       (function initSplash() {
         const splash = document.getElementById("splashScreen");
         if (!splash) return;
@@ -970,8 +1040,8 @@
           splash.classList.add("fade-out");
           setTimeout(function () {
             splash.style.display = "none";
-          }, 380);
-        }, 1000);
+          }, 1050);
+        }, 1400);
       })();
 
       const UI_TEXT = {
